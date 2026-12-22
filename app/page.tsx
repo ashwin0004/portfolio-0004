@@ -1,5 +1,7 @@
 import { About } from '@/components/about'
 import { Contact } from '@/components/contact'
+import { CursorGlow } from '@/components/cursor-glow'
+import { ScrollVine } from '@/components/scroll-vine'
 import { Hero } from '@/components/hero'
 import { Projects } from '@/components/projects'
 import { SiteHeader } from '@/components/site-header'
@@ -9,6 +11,8 @@ import { site } from '@/lib/site'
 export default function Page() {
   return (
     <>
+      <CursorGlow />
+      <ScrollVine />
       <SiteHeader />
       <main>
         <Hero />

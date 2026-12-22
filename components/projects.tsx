@@ -1,23 +1,25 @@
 import Image from 'next/image'
 import { ArrowUpRight, Check } from 'lucide-react'
 import { GithubIcon } from '@/components/brand-icons'
+import { Spotlight } from '@/components/interactive'
 import { Reveal } from '@/components/reveal'
 import { SectionHeading } from '@/components/section-heading'
-import { projects, site } from '@/lib/site'
-
-type Project = (typeof projects)[number]
+import { projects, site, type Project } from '@/lib/site'
 
 function ProjectCard({ project }: { project: Project }) {
   return (
-    <article className="card-glow group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-lg shadow-background/40 transition-all duration-500 hover:-translate-y-1.5 hover:border-transparent hover:shadow-2xl hover:shadow-primary/10">
+    <Spotlight tilt className="h-full rounded-2xl">
+    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-lg shadow-background/40 transition-shadow duration-500 hover:shadow-2xl hover:shadow-primary/15">
       <div className="relative aspect-16/10 overflow-hidden bg-muted">
-        <Image
-          src={project.image}
-          alt={`Screenshot of ${project.title}`}
-          fill
-          sizes="(min-width: 768px) 50vw, 100vw"
-          className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
-        />
+        <div className="parallax-img absolute inset-0">
+          <Image
+            src={project.image}
+            alt={`Screenshot of ${project.title}`}
+            fill
+            sizes="(min-width: 768px) 50vw, 100vw"
+            className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
+          />
+        </div>
         <div
           aria-hidden="true"
           className="absolute inset-0 bg-linear-to-t from-card via-card/10 to-transparent"
@@ -59,20 +61,40 @@ function ProjectCard({ project }: { project: Project }) {
               </li>
             ))}
           </ul>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-3">
+          {project.demo && (
+            <a
+              href={project.demo}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex h-10 items-center gap-2 rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground transition-all hover:brightness-110 hover:shadow-lg hover:shadow-primary/25"
+            >
+              <span className="relative flex size-2" aria-hidden="true">
+                <span className="absolute inline-flex size-full animate-ping rounded-full bg-primary-foreground/60 motion-reduce:animate-none" />
+                <span className="relative inline-flex size-2 rounded-full bg-primary-foreground" />
+              </span>
+              Live demo
+              <span className="sr-only"> of {project.title} (opens in a new tab)</span>
+              <ArrowUpRight className="size-4" aria-hidden="true" />
+            </a>
+          )}
           <a
-            href={site.github}
+            href={project.repo ?? site.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-9 items-center gap-2 rounded-full border border-border px-4 text-sm font-semibold transition-colors hover:border-primary hover:bg-primary hover:text-primary-foreground focus-visible:border-primary"
+            className="inline-flex h-10 items-center gap-2 rounded-full border border-border px-5 text-sm font-semibold transition-colors hover:border-primary hover:bg-primary hover:text-primary-foreground focus-visible:border-primary"
           >
             <GithubIcon className="size-4" />
             View code
-            <span className="sr-only"> for {project.title}</span>
+            <span className="sr-only"> for {project.title} (opens in a new tab)</span>
             <ArrowUpRight className="size-4" aria-hidden="true" />
           </a>
         </div>
       </div>
     </article>
+    </Spotlight>
   )
 }
 

@@ -15,7 +15,18 @@ export const skillGroups = [
   { title: 'Workflow', items: ['Git', 'GitHub'] },
 ]
 
-export const projects = [
+export type Project = {
+  title: string
+  description: string
+  image: string
+  category: string
+  tags: string[]
+  highlights: string[]
+  demo?: string
+  repo?: string
+}
+
+export const projects: Project[] = [
   {
     title: 'WriteOne',
     description:
