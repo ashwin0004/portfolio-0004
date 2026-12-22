@@ -18,7 +18,7 @@ type Fly = {
 type Ripple = { x: number; y: number; r: number; life: number }
 
 // Canvas cannot read the oklch theme tokens, so these mirror --primary and --accent-glow.
-const TINTS = ['255, 196, 102', '255, 128, 104']
+const TINTS = ['94, 200, 240', '64, 205, 185']
 const CURSOR_RADIUS = 170
 
 function makeSprite(rgb: string) {
@@ -29,7 +29,7 @@ function makeSprite(rgb: string) {
   const g = sprite.getContext('2d')
   if (!g) return sprite
   const grad = g.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2)
-  grad.addColorStop(0, 'rgba(255, 248, 230, 1)')
+  grad.addColorStop(0, 'rgba(240, 252, 255, 1)')
   grad.addColorStop(0.12, `rgba(${rgb}, 0.95)`)
   grad.addColorStop(0.4, `rgba(${rgb}, 0.22)`)
   grad.addColorStop(1, `rgba(${rgb}, 0)`)
