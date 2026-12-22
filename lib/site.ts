@@ -1,18 +1,34 @@
 export const site = {
   name: 'Ashwin Biju',
-  role: 'Full Stack Developer',
+  role: 'Frontend Engineer',
   github: 'https://github.com/ashwin0004',
   linkedin: 'https://linkedin.com/in/ashwinbiju',
 }
 
+export const education = {
+  degree: 'Bachelor of Computer Applications',
+  school: 'Kannur University',
+  period: '2023 — 2026',
+  note: 'Final year',
+}
+
 export const skillGroups = [
   {
-    title: 'Languages & Foundations',
-    items: ['HTML', 'CSS', 'JavaScript', 'TypeScript'],
+    title: 'Languages',
+    items: ['JavaScript', 'TypeScript', 'HTML5', 'CSS3', 'Python', 'Java', 'C', 'C++'],
   },
-  { title: 'Frontend', items: ['React', 'Next.js'] },
-  { title: 'Backend & Data', items: ['Node.js', 'Convex'] },
-  { title: 'Workflow', items: ['Git', 'GitHub'] },
+  {
+    title: 'Frontend & UI',
+    items: ['React', 'Next.js', 'Vue.js', 'Three.js', 'Tailwind CSS', 'Vite', 'Flutter', 'Figma'],
+  },
+  {
+    title: 'Backend & Data',
+    items: ['Node.js', 'Firebase', 'Supabase', 'Convex', 'Prisma', 'PostgreSQL', 'MySQL', 'MongoDB'],
+  },
+  {
+    title: 'Cloud & Tooling',
+    items: ['AWS', 'Docker', 'Git', 'GitHub', 'npm', 'ESLint', 'Prettier'],
+  },
 ]
 
 export type Project = {
