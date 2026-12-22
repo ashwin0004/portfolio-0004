@@ -26,7 +26,7 @@ export function SiteHeader() {
             <li key={link.href}>
               <a
                 href={link.href}
-                className="transition-colors hover:text-foreground"
+                className="relative transition-colors after:absolute after:-bottom-1 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-primary after:transition-transform after:duration-300 hover:text-foreground hover:after:scale-x-100"
               >
                 {link.label}
               </a>
