@@ -10,7 +10,7 @@ const spaceGrotesk = Space_Grotesk({
 })
 
 export const metadata: Metadata = {
-  title: 'Ashwin Biju — Full Stack Developer',
+  title: 'Ashwin Biju — Frontend Engineer',
   description:
     'Portfolio of Ashwin Biju, a full stack developer building modern web applications with React, Next.js, Node.js and Convex.',
   generator: 'v0.app',
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   colorScheme: 'dark',
-  themeColor: '#151a28',
+  themeColor: '#0c1714',
 }
 
 export default function RootLayout({

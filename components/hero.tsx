@@ -6,7 +6,7 @@ import { GlowName, Magnetic } from '@/components/interactive'
 import { Reveal } from '@/components/reveal'
 import { site } from '@/lib/site'
 
-const stack = ['React', 'Next.js', 'Node.js', 'TypeScript', 'Convex']
+const stack = ['React', 'Next.js', 'TypeScript', 'Tailwind CSS', 'Figma']
 
 export function Hero() {
   return (
@@ -38,7 +38,7 @@ export function Hero() {
                 <span className="absolute inline-flex size-full animate-ping rounded-full bg-primary motion-reduce:animate-none" />
                 <span className="relative inline-flex size-1.5 rounded-full bg-primary" />
               </span>
-              Open to software development opportunities
+              Available for new opportunities
             </p>
           </Reveal>
 
@@ -54,9 +54,9 @@ export function Hero() {
             </Reveal>
             <Reveal delay={600}>
               <p className="max-w-xl text-lg leading-relaxed text-muted-foreground text-pretty">
-                I build modern web applications using React, Next.js, Node.js and
-                modern web technologies — from polished interfaces to the APIs
-                behind them.
+                Crafting fast, scalable &amp; user-focused web experiences. I specialize in
+                React, JavaScript and UI/UX design — turning complex problems into
+                elegant, intuitive digital products.
               </p>
             </Reveal>
           </div>

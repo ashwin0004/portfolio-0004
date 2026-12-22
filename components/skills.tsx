@@ -37,7 +37,7 @@ export function Skills() {
         <div className="mx-auto w-full max-w-6xl px-6">
           <SectionHeading
             id="skills-title"
-            eyebrow="Skills"
+            eyebrow="Technical arsenal"
             title="Tools I use to ship."
           />
         </div>
@@ -47,9 +47,14 @@ export function Skills() {
             <Reveal key={group.title} delay={i * 90} className="h-full">
               <Spotlight className="h-full rounded-2xl">
                 <div className="flex h-full flex-col gap-5 rounded-2xl border border-border bg-card/60 p-6 backdrop-blur-sm">
-                  <h3 className="text-sm font-medium text-muted-foreground">
-                    {group.title}
-                  </h3>
+                  <div className="flex items-baseline justify-between gap-3">
+                    <h3 className="text-sm font-medium text-muted-foreground">
+                      {group.title}
+                    </h3>
+                    <span className="font-mono text-xs text-primary">
+                      {String(group.items.length).padStart(2, '0')}
+                    </span>
+                  </div>
                   <ul className="flex flex-wrap gap-2">
                     {group.items.map((item) => (
                       <li
