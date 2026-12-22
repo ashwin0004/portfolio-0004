@@ -13,11 +13,21 @@ export function Hero() {
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_70%_0%,color-mix(in_oklch,var(--primary)_18%,transparent),transparent_70%)]"
-      />
+        className="pointer-events-none absolute inset-0 overflow-hidden"
+      >
+        <div className="aurora">
+          <div className="aurora-band aurora-band-1" />
+          <div className="aurora-band aurora-band-2" />
+          <div className="aurora-band aurora-band-3" />
+        </div>
+      </div>
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,color-mix(in_oklch,var(--border)_40%,transparent)_1px,transparent_1px),linear-gradient(to_bottom,color-mix(in_oklch,var(--border)_40%,transparent)_1px,transparent_1px)] bg-size-[56px_56px] mask-[radial-gradient(ellipse_70%_60%_at_50%_30%,black,transparent)]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-linear-to-b from-transparent to-background"
       />
 
       <div className="relative mx-auto flex max-w-6xl flex-col gap-10 px-6 pt-24 pb-20 md:pt-32 md:pb-28">
@@ -35,7 +45,7 @@ export function Hero() {
             </h1>
           </Reveal>
           <Reveal delay={160}>
-            <p className="font-heading text-2xl font-medium text-primary sm:text-3xl">
+            <p className="text-shimmer w-fit font-heading text-2xl font-medium sm:text-3xl">
               {site.role}
             </p>
           </Reveal>

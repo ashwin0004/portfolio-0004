@@ -8,6 +8,7 @@
   --font-sans: var(--font-inter), 'Inter', system-ui, sans-serif;
   --font-heading: var(--font-space-grotesk), 'Space Grotesk', system-ui, sans-serif;
   --color-ring: var(--ring);
+  --color-accent-glow: var(--accent-glow);
   --color-input: var(--input);
   --color-border: var(--border);
   --color-destructive: var(--destructive);
@@ -53,6 +54,7 @@
   --border: oklch(0.3 0.03 260);
   --input: oklch(0.3 0.03 260);
   --ring: oklch(0.78 0.12 225);
+  --accent-glow: oklch(0.72 0.13 185);
   --radius: 0.75rem;
 }
 
@@ -81,6 +83,130 @@
   transform: none;
 }
 
+.aurora {
+  position: absolute;
+  inset: -20%;
+  filter: blur(80px) saturate(1.2);
+  opacity: 0.55;
+}
+.aurora-band {
+  position: absolute;
+  border-radius: 9999px;
+  will-change: transform;
+}
+.aurora-band-1 {
+  top: 0%;
+  left: 35%;
+  width: 70%;
+  height: 45%;
+  background: linear-gradient(
+    120deg,
+    color-mix(in oklch, var(--primary) 70%, transparent),
+    color-mix(in oklch, var(--accent-glow) 55%, transparent)
+  );
+  animation: aurora-drift-1 22s ease-in-out infinite alternate;
+}
+.aurora-band-2 {
+  top: 25%;
+  left: -5%;
+  width: 55%;
+  height: 40%;
+  background: linear-gradient(
+    60deg,
+    color-mix(in oklch, var(--accent-glow) 60%, transparent),
+    transparent
+  );
+  animation: aurora-drift-2 28s ease-in-out infinite alternate;
+}
+.aurora-band-3 {
+  top: 50%;
+  left: 55%;
+  width: 45%;
+  height: 35%;
+  background: linear-gradient(
+    200deg,
+    color-mix(in oklch, var(--primary) 50%, transparent),
+    transparent
+  );
+  animation: aurora-drift-3 34s ease-in-out infinite alternate;
+}
+
+@keyframes aurora-drift-1 {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(-8deg) scale(1);
+  }
+  100% {
+    transform: translate3d(-18%, 12%, 0) rotate(6deg) scale(1.15);
+  }
+}
+@keyframes aurora-drift-2 {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(10deg) scale(1);
+  }
+  100% {
+    transform: translate3d(25%, -10%, 0) rotate(-6deg) scale(1.2);
+  }
+}
+@keyframes aurora-drift-3 {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1.1);
+  }
+  100% {
+    transform: translate3d(-30%, -20%, 0) rotate(15deg) scale(0.9);
+  }
+}
+
+.text-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--primary),
+    var(--accent-glow),
+    var(--foreground),
+    var(--primary)
+  );
+  background-size: 300% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  animation: shimmer 10s linear infinite;
+}
+@keyframes shimmer {
+  to {
+    background-position: 300% 0;
+  }
+}
+
+.card-glow {
+  position: relative;
+  isolation: isolate;
+}
+.card-glow::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    var(--primary),
+    transparent 40%,
+    transparent 60%,
+    var(--accent-glow)
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.card-glow:hover::before,
+.card-glow:focus-within::before {
+  opacity: 1;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -89,5 +215,9 @@
     opacity: 1;
     transform: none;
     transition: none;
+  }
+  .aurora-band,
+  .text-shimmer {
+    animation: none;
   }
 }
